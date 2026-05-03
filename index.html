@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HopeRenewed Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ========== CSS VARIABLES / THEME ========== */
+  :root {
+    --bg:          #ffffff;
+    --bg2:         #f5f7f4;
+    --bg3:         #eef2ec;
+    --text:        #1a1a1a;
+    --text2:       #555555;
+    --text3:       #888888;
+    --green:       #2d7a3a;
+    --green2:      #1b5226;
+    --green-light: #e8f5eb;
+    --border:      rgba(0,0,0,0.1);
+    --card-bg:     #ffffff;
+    --nav-bg:      rgba(255,255,255,0.95);
+    --footer-bg:   #1a2e1d;
+    --footer-text: #c8d8ca;
+    --shadow:      0 8px 40px rgba(0,0,0,0.06);
+  }
+  [data-theme="dark"] {
+    --bg:          #111c12;
+    --bg2:         #162018;
+    --bg3:         #1c2a1e;
+    --text:        #e8f0e9;
+    --text2:       #9ab59c;
+    --text3:       #6a8a6c;
+    --green:       #4caf63;
+    --green2:      #3d9150;
+    --green-light: #1a2e1d;
+    --border:      rgba(255,255,255,0.1);
+    --card-bg:     #1c2a1e;
+    --nav-bg:      rgba(17,28,18,0.97);
+    --footer-bg:   #0d1810;
+    --footer-text: #7a9e7c;
+    --shadow:      0 8px 40px rgba(0,0,0,0.3);
+  }
+
+  /* ========== RESET & BASE ========== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.35s, color 0.35s;
+    line-height: 1.6;
+  }
+  img { display: block; width: 100%; }
+  a { text-decoration: none; }
+  ul { list-style: none; }
+
+  /* ========== NAVBAR ========== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    height: 68px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    transition: background 0.35s;
+  }
+  .logo-container {
+    align-items: flex-start;
+  }
+  .logo-container img {
+   display :inline-block;
+   border: 1.4px var(--green2);
+   border-radius: 50%;
+   width:38px ; 
+   height: 38px;
+   margin-top : 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-circle {
+    width: 38px; height: 38px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-circle svg { width: 20px; height: 20px; fill: #fff; }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--green);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2.25rem;
+  }
+  .nav-links a {
+    color: var(--text2); font-size: 0.9rem; font-weight: 500;
+    position: relative; padding-bottom: 3px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--green);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+  .theme-toggle {
+    width: 40px; height: 40px;
+    border-radius: 50%; border: 1px solid var(--border);
+    background: var(--bg2); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background 0.2s;
+  }
+  .theme-toggle:hover { background: var(--bg3); }
+  .btn-donate-nav {
+    background: var(--green); color: #fff;
+    border: none; border-radius: 24px;
+    padding: 9px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-donate-nav:hover { background: var(--green2); transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--nav-bg); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%; z-index: 9998;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text2); font-size: 1rem; font-weight: 500; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to left,
+        rgba(0,0,0,0.78) 0%,
+        rgba(0,0,0,0.45) 55%,
+        rgba(0,0,0,0.12) 100%),
+      url(https://www.shutterstock.com/image-photo/abuja-nigeria-septmber-5-2024-600w-2522781223.jpg) center/cover no-repeat;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    margin-left: auto;
+    margin-right: 5%;
+    max-width: 560px;
+    text-align: right;
+    padding: 4rem 1.5rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(45,122,58,0.82);
+    color: #cff0d4;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.12; margin-bottom: 1.25rem;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.55);
+  }
+  .hero-title span { color: #7de89a; }
+  .hero-sub {
+    font-size: 1.02rem; color: rgba(255,255,255,0.88);
+    line-height: 1.75; margin-bottom: 2rem;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.4);
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: flex-end; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--green); color: #fff;
+    border-radius: 28px; padding: 13px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem; font-weight: 600;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--green2); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 28px; padding: 13px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.55); font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; z-index: 2;
+  }
+  .scroll-line {
+    width: 1px; height: 44px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5));
+    animation: scrollPulse 1.9s infinite ease-in-out;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0; transform: scaleY(0.4); }
+    50%       { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ========== STATS BAR ========== */
+  .stats-bar {
+    background: var(--green);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 2.25rem 5%;
+  }
+  .stat {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.22);
+    padding: 0.5rem 1rem;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem; font-weight: 700; color: #fff;
+  }
+  .stat-lbl { font-size: 0.8rem; color: rgba(255,255,255,0.72); margin-top: 4px; }
+
+  /* ========== SECTION UTILITIES ========== */
+  section { padding: 5.5rem 5%; }
+  .section-tag {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+    font-weight: 700; color: var(--text); line-height: 1.22;
+    margin-bottom: 1rem;
+  }
+  .divider {
+    width: 58px; height: 3px;
+    background: var(--green); border-radius: 2px;
+    margin: 1.2rem 0;
+  }
+  .divider-center { margin: 1.2rem auto; }
+  .lead { font-size: 1rem; color: var(--text2); line-height: 1.8; max-width: 620px; }
+
+  /* ========== HOW WE HELP ========== */
+  .help-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .help-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .help-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.6rem;
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .help-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(45,122,58,0.14);
+  }
+  .help-card.wide {
+    grid-column: span 2;
+    background: var(--green-light);
+    border-color: rgba(45,122,58,0.28);
+  }
+  .help-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .help-icon svg { width: 22px; height: 22px; fill: #fff; }
+  .help-card h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+  .help-card p { font-size: 0.87rem; color: var(--text2); line-height: 1.68; }
+  .mission-img {
+    width: 100%; height: 380px; object-fit: cover;
+    border-radius: 22px; border: 1px solid var(--border);
+  }
+
+  /* ========== STORIES ========== */
+  .stories-section { background: var(--bg2); }
+  .stories-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem; margin-top: 3rem;
+  }
+  .story-card {
+    background: var(--card-bg); border-radius: 22px;
+    overflow: hidden; border: 1px solid var(--border);
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .story-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.1);
+  }
+  .story-img { width: 100%; height: 190px; object-fit: cover; }
+  .story-body { padding: 1.6rem; }
+  .story-tag-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem;
+  }
+  .story-title { font-size: 1rem; font-weight: 600; line-height: 1.47; margin-bottom: 0.75rem; color: var(--text); }
+  .story-excerpt { font-size: 0.86rem; color: var(--text2); line-height: 1.68; }
+  .story-link {
+    display: inline-block; margin-top: 1rem;
+    color: var(--green); font-size: 0.86rem; font-weight: 600;
+    transition: gap 0.2s;
+  }
+  .story-link:hover { text-decoration: underline; }
+
+  /* ========== ABOUT ========== */
+  .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img { width: 100%; height: 420px; object-fit: cover; border-radius: 22px; }
+  .values-list { margin-top: 1.75rem; }
+  .value-item {
+    display: flex; gap: 1.1rem;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+  }
+  .value-item:last-child { border-bottom: none; }
+  .val-icon {
+    width: 38px; height: 38px; min-width: 38px;
+    border-radius: 10px; background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .val-icon svg { width: 18px; height: 18px; fill: var(--green); }
+  .val-text strong { display: block; font-size: 0.97rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .val-text span { font-size: 0.86rem; color: var(--text2); line-height: 1.65; }
+
+  /* ========== PARTNERS ========== */
+  .partners-section { background: var(--bg2); text-align: center; }
+  .partners-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 1.25rem; margin-top: 2.75rem;
+  }
+  .partner-badge {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.9rem 2rem;
+    font-size: 0.9rem; font-weight: 600; color: var(--text2);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .partner-badge:hover { border-color: var(--green); color: var(--green); }
+
+  /* ========== BLOG ========== */
+  .blog-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .featured-card {
+    background: var(--card-bg); border-radius: 22px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .featured-img { width: 100%; height: 270px; object-fit: cover; }
+  .featured-body { padding: 2rem; }
+  .featured-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; line-height: 1.35; }
+  .featured-excerpt { font-size: 0.92rem; color: var(--text2); line-height: 1.75; margin-bottom: 1.25rem; }
+  .blog-sidebar { display: flex; flex-direction: column; gap: 1.1rem; }
+  .mini-post {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+    transition: transform 0.2s;
+  }
+  .mini-post:hover { transform: translateX(5px); }
+  .mini-date { font-size: 0.73rem; color: var(--text3); margin-bottom: 0.4rem; }
+  .mini-title { font-size: 0.93rem; font-weight: 600; color: var(--text); line-height: 1.45; }
+
+  /* ========== TRANSPARENCY / DONATE ========== */
+  .transparency-section { background: var(--bg2); }
+  .transparency-intro { text-align: center; margin-bottom: 4rem; }
+  .transparency-intro .lead { margin: 0 auto; }
+  .donate-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+  /* Breakdown bars */
+  .breakdown-title { font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: 1.75rem; }
+  .bar-item { margin-bottom: 1.35rem; }
+  .bar-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.88rem; font-weight: 500; color: var(--text);
+    margin-bottom: 7px;
+  }
+  .bar-track { height: 9px; background: var(--bg3); border-radius: 5px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; background: var(--green);
+    border-radius: 5px;
+    transition: width 1.4s ease;
+  }
+  .pledge-box {
+    margin-top: 2.25rem; padding: 1.6rem;
+    background: var(--green-light); border-radius: 18px;
+    border: 1px solid rgba(45,122,58,0.28);
+  }
+  .pledge-box strong { color: var(--green); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; }
+  .pledge-box p { margin-top: 0.6rem; font-size: 0.9rem; color: var(--text2); line-height: 1.72; }
+
+  /* Donate form */
+  .donate-form-card {
+    background: var(--card-bg); border-radius: 26px; padding: 2.6rem;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .form-heading { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--text); margin-bottom: 1.6rem; }
+  .amounts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1.6rem; }
+  .amt-btn {
+    border: 2px solid var(--border); background: var(--bg2);
+    border-radius: 11px; padding: 0.8rem 0.5rem;
+    text-align: center; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600; color: var(--text);
+    transition: all 0.2s;
+  }
+  .amt-btn:hover, .amt-btn.active {
+    border-color: var(--green); color: var(--green);
+    background: var(--green-light);
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 15px;
+    border: 1.5px solid var(--border); border-radius: 11px;
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3.5px rgba(45,122,58,0.13);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--green); color: #fff;
+    border: none; border-radius: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .submit-btn:hover { background: var(--green2); transform: translateY(-2px); }
+  .secure-note { text-align: center; font-size: 0.78rem; color: var(--text3); margin-top: 0.8rem; }
+  .success-msg {
+    display: none;
+    background: var(--green-light); border: 1px solid rgba(45,122,58,0.4);
+    border-radius: 18px; padding: 3rem 2rem; text-align: center;
+  }
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green); margin-bottom: 0.6rem; }
+  .success-msg p { font-size: 0.92rem; color: var(--text2); line-height: 1.72; }
+
+  /* ========== VOLUNTEER CTA ========== */
+  .cta-section {
+    background: var(--green);
+    text-align: center; padding: 5rem 5%;
+  }
+  .cta-section .section-tag { color: rgba(255,255,255,0.7); }
+  .cta-section .section-title { color: #fff; }
+  .cta-section .lead { color: rgba(255,255,255,0.82); margin: 0 auto 2.5rem; }
+  .btn-white {
+    display: inline-block;
+    background: #fff; color: var(--green2);
+    border-radius: 28px; padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-white:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* ========== FOOTER ========== */
+  footer { background: var(--footer-bg); color: var(--footer-text); padding: 5rem 5% 2.5rem; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.5fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: #7de89a; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.88rem; line-height: 1.8; margin-bottom: 1.75rem; }
+  .socials { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: #a0c8a4; font-size: 0.82rem; font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .social-btn:hover { background: var(--green); color: #fff; }
+  .footer-heading {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #7de89a; margin-bottom: 1.4rem;
+  }
+  .footer-links li { margin-bottom: 0.65rem; }
+  .footer-links a { color: var(--footer-text); font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: #7de89a; }
+  .footer-newsletter input {
+    width: 100%; padding: 11px 15px;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 9px; background: rgba(255,255,255,0.07);
+    color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; margin-bottom: 0.8rem;
+    transition: border-color 0.2s;
+  }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.28); }
+  .footer-newsletter input:focus { border-color: var(--green); }
+  .footer-sub-btn {
+    width: 100%; padding: 11px;
+    background: var(--green); color: #fff; border: none;
+    border-radius: 9px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .footer-sub-btn:hover { background: var(--green2); }
+  .footer-bottom {
+    padding-top: 2.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.82rem; color: var(--text3);
+  }
+  .footer-bottom-links a { color: var(--text3); margin-left: 1.75rem; transition: color 0.2s; }
+  .footer-bottom-links a:hover { color: #7de89a; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .help-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .mission-img { height: 300px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .stats-bar { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.18); }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .about-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .donate-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .blog-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-inner { margin-right: 0; text-align: center; max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .footer-bottom-links a { margin: 0 0.75rem; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 4rem 5%; }
+    .amounts-grid { grid-template-columns: 1fr 1fr; }
+    .donate-form-card { padding: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="logo-container">
+      <img src="assets/hope needy foundation.jpeg">
+    </div>
+    </div>
+    <span class="logo-text">HopeRenewed</span>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Home</a>
+    <a href="#stories">Real Stories</a>
+    <a href="#about">About Us</a>
+    <a href="#blog">Blog</a>
+    <a href="#transparency">Transparency</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle dark/light mode">🌙</button>
+    <button class="btn-donate-nav" onclick="scrollTo('#transparency')">Donate</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero"           onclick="toggleMenu()">Home</a>
+  <a href="#stories"        onclick="toggleMenu()">Real Stories</a>
+  <a href="#about"          onclick="toggleMenu()">About Us</a>
+  <a href="#blog"           onclick="toggleMenu()">Blog</a>
+  <a href="#transparency"   onclick="toggleMenu()">Transparency</a>
+  <a href="#transparency"   onclick="toggleMenu()" style="color:var(--green); font-weight:700;">Donate Now →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Hope Renewed Outreach</div>
+    <h1 class="hero-title">
+      Restoring <span>Dignity</span>,<br>Inspiring Hope
+    </h1>
+    <p class="hero-sub">
+      We uplift vulnerable communities across Nigeria by providing food, education, and resources — because every life deserves a second chance.
+    </p>
+    <div class="hero-btns">
+      <a href="#transparency" class="btn-primary">Donate Now</a>
+      <a href="#stories" class="btn-outline">Read Stories</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" data-count="12000">0</div>
+    <div class="stat-lbl">Lives Impacted</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-count="48">0</div>
+    <div class="stat-lbl">Communities Served</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="moneystat">₦0M</div>
+    <div class="stat-lbl">Resources Deployed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-count="200">0</div>
+    <div class="stat-lbl">Active Volunteers</div>
+  </div>
+</div>
+
+<!-- ===== HOW WE HELP ===== -->
+<section id="mission">
+  <div class="help-wrap">
+    <div>
+      <div class="section-tag">Our Mission</div>
+      <h2 class="section-title">How Can We Help?</h2>
+      <div class="divider"></div>
+      <p class="lead" style="margin-bottom:2rem;">
+        We are committed to uplifting vulnerable members of our community by providing support, resources, and opportunities that restore dignity and inspire hope. Through collective compassion and action, we aim to create a safer, stronger, and more empowered society for everyone.
+      </p>
+      <a href="#transparency" class="btn-primary">Support Our Work</a>
+    </div>
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80"
+        alt="Volunteers distributing food"
+        class="mission-img"
+        loading="lazy"
+      >
+    </div>
+  </div>
+
+  <div class="help-cards" style="margin-top:3.5rem;">
+    <div class="help-card wide">
+      <div class="help-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7V5c0-1.1-.9-2-2-2zm-5 13.91V22h-3v-5.09c-3.5-.49-6-3.49-6-6.2V5h15v5.71c0 2.71-2.5 5.71-6 6.2z"/></svg>
+      </div>
+      <h3>Food &amp; Nutrition</h3>
+      <p>Providing daily meals and food packages to families facing hunger and malnutrition across Northern Nigeria, ensuring no child goes to bed hungry.</p>
+    </div>
+    <div class="help-card">
+      <div class="help-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      </div>
+      <h3>Education Support</h3>
+      <p>Scholarships, school supplies, and mentorship for children from underserved families so no child is denied education due to poverty.</p>
+    </div>
+    <div class="help-card">
+      <div class="help-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <h3>Healthcare Access</h3>
+      <p>Free medical outreach, health screenings, and referrals for vulnerable community members who cannot afford healthcare.</p>
+    </div>
+    <div class="help-card">
+      <div class="help-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <h3>Community Building</h3>
+      <p>Skills training, safe spaces, and social programmes that foster inclusion and give people the tools to lift themselves out of poverty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REAL STORIES ===== -->
+<section class="stories-section" id="stories">
+  <div style="text-align:center;">
+    <div class="section-tag">Real Stories</div>
+    <h2 class="section-title">Lives Changed, Hope Renewed</h2>
+    <div class="divider divider-center"></div>
+    <p class="lead" style="margin:0 auto;">Behind every number is a human story. These are the lives your support has helped transform.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=700&q=80" alt="Food outreach story" class="story-img" loading="lazy">
+      <div class="story-body">
+        <div class="story-tag-label">Food Outreach</div>
+        <div class="story-title">"I didn't know if my children would eat today. Then HopeRenewed arrived."</div>
+        <p class="story-excerpt">Amina, a mother of four in Kaduna, shares how the weekly food distribution changed her family's life after losing her husband.</p>
+        <a href="#" class="story-link">Read full story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=80" alt="Education story" class="story-img" loading="lazy">
+      <div class="story-body">
+        <div class="story-tag-label">Education</div>
+        <div class="story-title">From dropping out at 13 to graduating top of his class at 18</div>
+        <p class="story-excerpt">Emmanuel's scholarship through HopeRenewed kept him in school when poverty threatened to end his education forever.</p>
+        <a href="#" class="story-link">Read full story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80" alt="Healthcare story" class="story-img" loading="lazy">
+      <div class="story-body">
+        <div class="story-tag-label">Healthcare</div>
+        <div class="story-title">Free health screening detected early-stage diabetes — saving a teacher's life</div>
+        <p class="story-excerpt">During our community health drive in Zaria, Hajiya Fatima received a diagnosis that would have gone undetected for years.</p>
+        <a href="#" class="story-link">Read full story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-wrap">
+    <div>
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80" alt="Team volunteers" class="about-img" loading="lazy">
+    </div>
+    <div>
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Who We Are</h2>
+      <div class="divider"></div>
+      <p style="color:var(--text2); line-height:1.8; margin-bottom:1.5rem;">
+        HopeRenewed Foundation is a Nigerian non-profit organisation dedicated to transforming lives through compassionate outreach. Founded by a group of community advocates, we believe that every person deserves to live with dignity. We operate across Kaduna State with plans to expand nationwide.
+      </p>
+      <ul class="values-list">
+        <li class="value-item">
+          <div class="val-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <div class="val-text">
+            <strong>Integrity</strong>
+            <span>We operate with full transparency in all financial and programme decisions.</span>
+          </div>
+        </li>
+        <li class="value-item">
+          <div class="val-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+          </div>
+          <div class="val-text">
+            <strong>Compassion</strong>
+            <span>Every action is driven by genuine care for the dignity of each person we serve.</span>
+          </div>
+        </li>
+        <li class="value-item">
+          <div class="val-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="val-text">
+            <strong>Community First</strong>
+            <span>Local voices guide our programmes, ensuring lasting and meaningful change.</span>
+          </div>
+        </li>
+        <li class="value-item">
+          <div class="val-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          </div>
+          <div class="val-text">
+            <strong>Accountability</strong>
+            <span>Annual audited reports and quarterly donor updates keep us responsible to you.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="partners-section" id="partners">
+  <div class="section-tag">Our Partners</div>
+  <h2 class="section-title">Those Who Make It Possible</h2>
+  <div class="divider divider-center"></div>
+  <p class="lead" style="margin: 0 auto;">
+    HopeRenewed Foundation believes that strong partnerships create stronger communities. We collaborate with organisations, volunteers, community leaders, and supporters who share our commitment to improving lives.
+  </p>
+  <div class="partners-grid">
+    <div class="partner-badge">United Way Nigeria</div>
+    <div class="partner-badge">Kaduna State Government</div>
+    <div class="partner-badge">Local Church Consortium</div>
+    <div class="partner-badge">UNICEF Nigeria</div>
+    <div class="partner-badge">Zaria Women's Network</div>
+    <div class="partner-badge">Community Health Partners</div>
+    <div class="partner-badge">Northern Schools Initiative</div>
+    <div class="partner-badge">Food Bank Alliance</div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section id="blog">
+  <div class="section-tag">Blog</div>
+  <h2 class="section-title">News &amp; Insights</h2>
+  <div class="divider"></div>
+  <div class="blog-layout">
+    <div class="featured-card">
+      <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80" alt="Blog featured" class="featured-img" loading="lazy">
+      <div class="featured-body">
+        <div class="story-tag-label">Featured</div>
+        <div class="featured-title">Our 2025 Impact Report: Reaching More Families Than Ever Before</div>
+        <p class="featured-excerpt">This year marked a turning point for HopeRenewed. With new partnerships and expanded funding, we reached over 12,000 individuals across 48 communities in Northern Nigeria, surpassing every previous milestone…</p>
+        <a href="#" class="story-link">Continue reading →</a>
+      </div>
+    </div>
+    <div class="blog-sidebar">
+      <div class="mini-post">
+        <div class="mini-date">April 12, 2025</div>
+        <div class="mini-title">How volunteer training transformed our food distribution efficiency</div>
+      </div>
+      <div class="mini-post">
+        <div class="mini-date">March 28, 2025</div>
+        <div class="mini-title">Partnership with Kaduna State to expand mobile health clinics</div>
+      </div>
+      <div class="mini-post">
+        <div class="mini-date">March 5, 2025</div>
+        <div class="mini-title">Women's empowerment: 60 participants complete skills training programme</div>
+      </div>
+      <div class="mini-post">
+        <div class="mini-date">February 19, 2025</div>
+        <div class="mini-title">Ramadan outreach 2025: feeding 3,000 families across Zaria</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRANSPARENCY / DONATE ===== -->
+<section class="transparency-section" id="transparency">
+  <div class="transparency-intro">
+    <div class="section-tag">Transparency</div>
+    <h2 class="section-title">Where Your Money Goes</h2>
+    <div class="divider divider-center"></div>
+    <p class="lead">We believe donors deserve to know exactly how their contributions are used. Here is a breakdown of our 2025 fund allocation alongside a simple way to donate.</p>
+  </div>
+
+  <div class="donate-wrap">
+    <!-- Breakdown -->
+    <div>
+      <div class="breakdown-title">2025 Fund Allocation</div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>Food &amp; Nutrition Programmes</span><span>42%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="42%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>Education &amp; Scholarships</span><span>28%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="28%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>Healthcare Outreach</span><span>18%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="18%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>Administration &amp; Operations</span><span>8%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="8%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>Emergency Relief Fund</span><span>4%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="4%"></div></div>
+      </div>
+
+      <div class="pledge-box">
+        <strong>Our Pledge to You</strong>
+        <p>Every year, we publish a full audited financial report. Donors receive quarterly impact updates showing exactly what their contribution achieved on the ground.</p>
+      </div>
+
+      <div style="margin-top:2.5rem; padding:1.6rem; background:var(--card-bg); border:1px solid var(--border); border-radius:18px;">
+        <div style="font-size:0.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--green); margin-bottom:1rem;">Contact Us</div>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.75; margin-bottom:0.6rem;">📍 14 Unity Road, Zaria, Kaduna State, Nigeria</p>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.75; margin-bottom:0.6rem;">📧 info@hoperenewed.org</p>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.75;">📞 +234 800 000 0000</p>
+      </div>
+    </div>
+
+    <!-- Donate Form -->
+    <div>
+      <div class="donate-form-card" id="donateFormCard">
+        <div class="form-heading">Make a Donation</div>
+
+        <!-- Amount selector -->
+        <div class="amounts-grid" id="amtGrid">
+          <button class="amt-btn" onclick="selectAmt(this, '₦1,000')">₦1,000</button>
+          <button class="amt-btn active" onclick="selectAmt(this, '₦5,000')">₦5,000</button>
+          <button class="amt-btn" onclick="selectAmt(this, '₦10,000')">₦10,000</button>
+          <button class="amt-btn" onclick="selectAmt(this, '₦25,000')">₦25,000</button>
+          <button class="amt-btn" onclick="selectAmt(this, '₦50,000')">₦50,000</button>
+          <button class="amt-btn" onclick="selectAmt(this, 'custom')">Custom</button>
+        </div>
+
+        <div class="form-group" id="customGroup" style="display:none;">
+          <label for="customAmt">Enter Amount (₦)</label>
+          <input type="number" id="customAmt" placeholder="e.g. 15000" min="100" oninput="updateDonateBtn()">
+        </div>
+
+        <div class="form-group">
+          <label for="donateCategory">Donate Towards</label>
+          <select id="donateCategory">
+            <option>Where it's needed most</option>
+            <option>Food &amp; Nutrition</option>
+            <option>Education &amp; Scholarships</option>
+            <option>Healthcare Outreach</option>
+            <option>Emergency Relief</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" placeholder="Amina">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" placeholder="Ibrahim">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="amina@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (optional)</label>
+          <input type="tel" id="phone" placeholder="+234 800 000 0000">
+        </div>
+
+        <div class="form-group">
+          <label for="cardNum">Card Number *</label>
+          <input type="text" id="cardNum" placeholder="0000  0000  0000  0000" maxlength="19">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expiry">Expiry Date *</label>
+            <input type="text" id="expiry" placeholder="MM / YY" maxlength="7">
+          </div>
+          <div class="form-group">
+            <label for="cvv">CVV *</label>
+            <input type="text" id="cvv" placeholder="•••" maxlength="3">
+          </div>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitDonation()">
+          Donate ₦5,000 Now
+        </button>
+        <p class="secure-note">🔒 Secured with 256-bit SSL encryption. Card details are never stored.</p>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">🌱</div>
+        <h3>Thank You For Your Generosity!</h3>
+        <p>Your donation has been received. You will get a confirmation email with your official receipt and a quarterly impact update showing what your contribution achieved.</p>
+        <br>
+        <a href="#hero" class="btn-primary" style="display:inline-block; margin-top:1rem;">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOLUNTEER CTA ===== -->
+<section class="cta-section" id="volunteer">
+  <div class="section-tag">Get Involved</div>
+  <h2 class="section-title">Join Our Mission</h2>
+  <div class="divider divider-center" style="background:rgba(255,255,255,0.5);"></div>
+  <p class="lead" style="margin-bottom:2.5rem;">
+    You don't need money to make a difference. Join hundreds of volunteers across Kaduna who give their time, skills, and heart to uplift their community.
+  </p>
+  <a href="mailto:volunteer@hoperenewed.org" class="btn-white">Become a Volunteer</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div>
+      <div class="footer-brand">HopeRenewed</div>
+      <p class="footer-desc">
+        Restoring dignity and inspiring hope across Northern Nigeria through food, education, healthcare, and community empowerment programmes since 2018.
+      </p>
+      <div class="socials">
+        <a class="social-btn" href="#" title="Facebook">f</a>
+        <a class="social-btn" href="#" title="LinkedIn">in</a>
+        <a class="social-btn" href="#" title="Twitter / X">𝕏</a>
+        <a class="social-btn" href="#" title="Instagram">ig</a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#mission">Our Mission</a></li>
+        <li><a href="#stories">Real Stories</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#transparency">Transparency</a></li>
+      </ul>
+    </div>
+
+    <!-- Get Involved -->
+    <div>
+      <div class="footer-heading">Get Involved</div>
+      <ul class="footer-links">
+        <li><a href="#transparency">Donate</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#partners">Partner With Us</a></li>
+        <li><a href="#">Corporate Giving</a></li>
+        <li><a href="mailto:info@hoperenewed.org">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div>
+      <div class="footer-heading">Newsletter</div>
+      <p style="font-size:0.86rem; line-height:1.75; margin-bottom:1.25rem;">
+        Get monthly impact reports and updates on our programmes delivered straight to your inbox.
+      </p>
+      <div class="footer-newsletter">
+        <input type="email" id="newsEmail" placeholder="your@email.com">
+        <button class="footer-sub-btn" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <p id="subMsg" style="display:none; font-size:0.8rem; color:#7de89a; margin-top:0.6rem;">
+        ✓ You're subscribed! Thank you.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <span>© 2025 HopeRenewed Foundation. All rights reserved. RC: 1234567</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ---- THEME TOGGLE ---- */
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn  = document.getElementById('themeBtn');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btn.textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('hrTheme', isDark ? 'light' : 'dark');
+  }
+  // Persist theme
+  (function () {
+    const saved = localStorage.getItem('hrTheme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+    }
+  })();
+
+  /* ---- MOBILE MENU ---- */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  // Close menu on outside click
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  /* ---- SMOOTH SCROLL HELPER ---- */
+  function scrollTo(selector) {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---- NAVBAR SCROLL SHADOW ---- */
+  window.addEventListener('scroll', function () {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+  });
+
+  /* ---- COUNTER ANIMATION ---- */
+  function animateCounter(el, end, suffix, prefix) {
+    let start = 0;
+    const duration = 2000;
+    const step = (end / duration) * 16;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) {
+        el.textContent = (prefix || '') + end.toLocaleString() + (suffix || '');
+        clearInterval(timer);
+      } else {
+        el.textContent = (prefix || '') + Math.floor(start).toLocaleString() + (suffix || '');
+      }
+    }, 16);
+  }
+
+  /* ---- SCROLL-TRIGGERED ANIMATIONS ---- */
+  const observed = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      // Stats counters
+      if (entry.target.classList.contains('stats-bar')) {
+        document.querySelectorAll('[data-count]').forEach(el => {
+          animateCounter(el, parseInt(el.dataset.count), el.dataset.count > 100 ? '+' : '');
+        });
+        animateCounter(document.getElementById('moneystat'), 85, 'M', '₦');
+      }
+
+      // Bar fills
+      if (entry.target.classList.contains('transparency-section')) {
+        document.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 300);
+        });
+      }
+
+      observed.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('.stats-bar, .transparency-section').forEach(el => observed.observe(el));
+
+  /* ---- DONATION AMOUNT SELECTOR ---- */
+  let selectedAmount = '₦5,000';
+
+  function selectAmt(btn, val) {
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const customGroup = document.getElementById('customGroup');
+    if (val === 'custom') {
+      customGroup.style.display = 'block';
+      customGroup.querySelector('input').focus();
+      document.getElementById('submitBtn').textContent = 'Donate Custom Amount';
+      selectedAmount = 'custom';
+    } else {
+      customGroup.style.display = 'none';
+      selectedAmount = val;
+      document.getElementById('submitBtn').textContent = 'Donate ' + val + ' Now';
+    }
+  }
+
+  function updateDonateBtn() {
+    const val = document.getElementById('customAmt').value;
+    if (val) {
+      document.getElementById('submitBtn').textContent =
+        'Donate ₦' + parseInt(val).toLocaleString() + ' Now';
+    }
+  }
+
+  /* ---- CARD NUMBER FORMATTING ---- */
+  document.getElementById('cardNum').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').substring(0, 16);
+    this.value = v.replace(/(.{4})/g, '$1  ').trim();
+  });
+
+  /* ---- EXPIRY FORMATTING ---- */
+  document.getElementById('expiry').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').substring(0, 4);
+    if (v.length >= 3) v = v.substring(0, 2) + ' / ' + v.substring(2);
+    this.value = v;
+  });
+
+  /* ---- CVV: numbers only ---- */
+  document.getElementById('cvv').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '');
+  });
+
+  /* ---- FORM VALIDATION & SUBMIT ---- */
+  function submitDonation() {
+    const required = ['firstName', 'lastName', 'email', 'cardNum', 'expiry', 'cvv'];
+    let allFilled = true;
+
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = '#e24b4a';
+        allFilled = false;
+      } else {
+        el.style.borderColor = '';
+      }
+    });
+
+    // Email validation
+    const email = document.getElementById('email');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    if (!emailOk) {
+      email.style.borderColor = '#e24b4a';
+      allFilled = false;
+    }
+
+    // Custom amount check
+    if (selectedAmount === 'custom') {
+      const ca = document.getElementById('customAmt').value;
+      if (!ca || parseInt(ca) < 100) {
+        document.getElementById('customAmt').style.borderColor = '#e24b4a';
+        allFilled = false;
+      }
+    }
+
+    if (!allFilled) {
+      alert('Please fill in all required fields correctly before donating.');
+      return;
+    }
+
+    // Success
+    document.getElementById('donateFormCard').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ---- NEWSLETTER ---- */
+  function subscribeNewsletter() {
+    const input = document.getElementById('newsEmail');
+    const msg   = document.getElementById('subMsg');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+    if (!emailOk) {
+      input.style.borderColor = '#e24b4a';
+      return;
+    }
+    input.style.borderColor = '';
+    input.value = '';
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 4000);
+  }
+</script>
+</body>
+</html>
